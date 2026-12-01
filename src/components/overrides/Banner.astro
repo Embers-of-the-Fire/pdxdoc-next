@@ -5,6 +5,7 @@ const content =
   "年度活动：创作属于自己的预设国！加入 Modder 社区，分享你的创作！";
 const href = "https://qm.qq.com/q/bhmn6BVc6Q";
 const id = "annual-event-2026-01-14";
+const showBanner = false;
 ---
 
 <script define:vars={{ id }}>
@@ -13,12 +14,14 @@ const id = "annual-event-2026-01-14";
   }
 </script>
 
-<div class="sl-banner" id="banner" data-pagefind-ignore data-banner-id={id}>
-  <span id="banner-content"><a href={href}>{content}</a></span>
-  <button id="banner-close" aria-label="Close banner" type="button">
-    <Icon name="close" />
-  </button>
-</div>
+{showBanner && (
+  <div class="sl-banner" id="banner" data-pagefind-ignore data-banner-id={id}>
+    <span id="banner-content"><a href={href}>{content}</a></span>
+    <button id="banner-close" aria-label="Close banner" type="button">
+      <Icon name="close" />
+    </button>
+  </div>
+)}
 
 <style>
   @layer starlight.core {
